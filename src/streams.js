@@ -6,7 +6,10 @@ import { episodeTag, hasTitle, matchFile, missingYear } from './match.js';
 const pad = n => String(n).padStart(2, '0');
 
 /** Easynews treats | as OR and quotes as a phrase; other operators must go. */
-const phrase = title => `"${title.replace(/['’`´]s\b/gi, 's').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}"`;
+const phrase = title => `"${title.replace(/['’`´]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}"`;
+
+/** "Don't" is posted as "Dont" and as "Don.t". Easynews only finds the spelling that is asked for. */
+const spellings = title => (/['’`´]/.test(title) ? [title, title.replace(/['’`´]/g, ' ')] : [title]);
 
 function anyOf(terms) {
   const list = [...new Set(terms)];
@@ -39,7 +42,7 @@ export function buildQueries(want) {
   const names = [];
   for (const title of want.titles) {
     const forms = title.includes('&') ? [title.replace(/&/g, ' '), title.replace(/&/g, 'and')] : [title];
-    for (const f of forms) if (phrase(f).length > 3) names.push(phrase(f));
+    for (const f of forms.flatMap(spellings)) if (phrase(f).length > 3) names.push(phrase(f));
   }
   // "Die Matrix" adds nothing when "Matrix" is searched as well.
   const inner = names.map(n => n.slice(1, -1).toLowerCase());
