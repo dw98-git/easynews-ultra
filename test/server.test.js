@@ -140,3 +140,14 @@ test('a hiccup does not hide a good file for long', async () => {
   await new Promise(r => setTimeout(r, 500));
   assert.equal(known(file), true);
 });
+
+test('an unchecked file with an expired signature renews it instead of being marked gone', async () => {
+  const { token } = await (await post('/api/config', { config })).json();
+  const { streams } = await (await real(`${base}/${token}/stream/series/tt1:1:2.json`)).json();
+  const { presenceForTests, known } = await import('../src/easynews.js');
+  presenceForTests.map.delete('hash2');
+  seen.round = 9;
+  const play = await real(streams.find(s => s.url.includes('hash2')).url, { redirect: 'manual' });
+  assert.equal(play.status, 302);
+  assert.equal(known({ hash: 'hash2' }), true);
+});

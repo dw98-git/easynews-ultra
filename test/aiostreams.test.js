@@ -13,6 +13,7 @@ test('AIOStreams: service, flags, resolution and year', () => {
   assert.deepEqual(stream.description.match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu), ['🇩🇪', '🇬🇧'], 'audio only, no flag for subtitles');
   assert.equal(stream.behaviorHints.folderName, 'Merlin - S01E09 720p');
   assert.equal(hints('Merlin.S01E09.1080p.WEB').folderName, undefined);
+  assert.equal(hints('Merlin.S01E09.DTS-HD.BluRay', { width: 1920, height: 1080, res: '1080p' }).folderName, 'Merlin.S01E09.DTS-HD.BluRay 1080p');
   assert.equal(hints('Merlin - S01E09', { width: 0, height: 0, res: '480p' }).folderName, undefined, 'a guess is not passed on');
   assert.equal(hints('Der Duft von Lavendel (German)', { year: 2004 }).folderName, 'Der Duft von Lavendel (German) 2004 720p');
 });
