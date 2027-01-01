@@ -74,6 +74,7 @@ test('films: sequels, remakes, samples and halves are sorted out', () => {
   const want = movie(['The Matrix', 'Matrix'], 1999, 136);
   all(want, true, [
     'Matrix (1999)', 'The.Matrix.1999.1080p', 'Matrix.DL.German.DTSD.1080p.Bluray.x264-LameHD', '01-Matrix.German.DL.AC3.1080p.BluRay.x264-QRC',
+    'Matrix.AC3D.German.1080p.BluRay', 'Matrix.UHDBD.2160p.HDR10P.HEVC',
     ['darm-matrix1-1080p', '<kere.ws> [1/9] - [Matrix.1999.German.DL.1080p.BluRay.x264] "x"', 136],
   ]);
   all(want, false, [

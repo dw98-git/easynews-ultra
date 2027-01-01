@@ -17,7 +17,7 @@ globalThis.fetch = async input => {
   if (url.hostname === 'query.wikidata.org') {
     await new Promise(r => setTimeout(r, 50));
     events.push('translations answered');
-    return Response.json({ results: { bindings: [] } });
+    return Response.json({ results: { bindings: [{ t: { value: 'Norsk Tittel' }, l: { value: 'nb' }, k: { value: 'label' } }] } });
   }
   if (url.pathname.includes('/catalog/')) {
     events.push('namesakes asked');
@@ -52,6 +52,7 @@ test('many files in another language do not stop the extra searches', async () =
 
 test('series with the same name are looked up without waiting for translated titles', async () => {
   events.length = 0;
-  await lookup('series', 'tt0000002:1:1', ['de']);
+  const want = await lookup('series', 'tt0000002:1:1', ['no']);
   assert.deepEqual(events, ['namesakes asked', 'translations answered']);
+  assert.ok(want.titles.includes('Norsk Tittel'), 'Norwegian Bokmål (nb) matches chosen language no');
 });
